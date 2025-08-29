@@ -1,0 +1,35 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+
+.fr{
+    display: flex;
+    background-color: yellow;
+    border: 2px solid navajowhite;
+    height: 50px;
+
+
+}
+.tc{
+    width: 30%;
+    background-color: red;
+    border: 2px solid black;
+
+}
+.ft{
+    width: 70%;
+    background-color: blue;
+    border: 2px solid yellow;
+}
+
+
+.to{
+    display: flex;
+    background-color: red;
+    height: 100%;
+}
+.pre{
+    background-color: rgb(60, 208, 26);
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACCEUIL DU CLIENT </title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="../css/tableaubord.css">
+    <link rel="stylesheet" href="../css/lange.css">
+
+</head>
+
+<body>
+    <div class="touko">
+        <div>
+            <img src="../image/logo bridge contruction.jpg" alt="">
+        </div>
+        <div class="th">
+            <h1>Dashboard</h1>
+        </div>
+
+        <input type="search" placeholder=" recherche...">
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+        </select>
+
+        <img id="jph" src="../image/photo_2024-08-08_01-00-13.jpg" alt="profil">
+
+    </div>
+
+    <div class="menu-btn">
+        <i class="fas fa-bars">MENU</i>
+    </div>
+
+
+    <div class="side-bar">
+
+        <header>
+
+
+
+            <div class="close-btn">
+
+                <i class="fas fa-times"></i>
+            </div>
+            <img src="../image/logo bridge contruction.jpg" alt="">
+            <!-- <img src="https://lh3.googleusercontent.com/a-/AOh14Gj99VObFyE8W_h8RrcwZO_aYiIHu5AAa_XpnOym=s600-k-no-rp-mo" alt=""> -->
+            <h1> MENU</h1>
+        </header>
+        <div class="menu">
+            <div class="item"><a href="../page/portfolio.php"><i class="fas fa-desktop"></i>Acceuil</a></div>
+            <div class="item"><a href="../dashbord/index.html"><i class="fas fa-desktop"></i>Acceuil</a></div>
+            <!-- <div class="item">
+                <a class="sub-btn"><i class="fas fa-table"></i>Gere projet<i
+                        class="fas fa-angle-right dropdown"></i></a>
+                <div class="sub-menu">
+                    <a href="../page/ajoutprojet.php" class="sub-item">New projet</a>
+                    <a href="../page/listeprojet.php" class="sub-item">liste projet</a>
+                    <a href="#" class="sub-item">Suivre projet</a>
+                </div>
+            </div> -->
+            
+            <div class="item">
+                <a class="sub-btn"><i class="fas fa-cogs"></i>Gere mes projet<i class="fas fa-angle-right dropdown"></i></a>
+                <div class="sub-menu">
+                    <a href="../page/mesprojet.php" class="sub-item">mes projet</a>
+                    <a href="../page/demandeprojet.php" class="sub-item">demande projet</a>
+                    <a href="../page/listedema.php" class="sub-item">suivre projet</a>
+                </div>
+            </div>
+            <!-- <div class="item">
+                    <a class="sub-btn"><i class="fas fa-table"></i>Gere personel<i class="fas fa-angle-right dropdown"></i></a>
+
+             <div class="sub-menu">
+                    <a href="../page/inscription.php" class="sub-item">new personel</a>
+
+                    <a href="#" class="sub-item">liste projet</a>
+
+                    <a href="#" class="sub-item">Suivre projet</a>
+            </div>
+            </div> -->
+            <div class="item"><a href="#"><i class="fas fa-info-circle"></i>About</a></div>
+
+            <div class="item"><a href="../index.php"><i class="fas fa-th"></i>Déconnexion</a></div>
+        </div>
+    </div>
+    <section class="main">
+
+
+
+        <div id="container">
+            <!-- Gestion des Projets -->
+            <div class="card">
+                <h2>Projets en Cours</h2>
+                <p>Total: 5</p>
+                <div class="chart">
+                    <img id="pts"  src="" alt="" width="500px; ">
+                </div>
+            </div>
+            <div class="card">
+                <h2>Projets terminer</h2>
+                <p>Total: 5</p>
+                <div class="chart">
+                    <img id="pts" src="" alt="">
+                </div>
+            </div>
+            <!-- Suivi des Tâches -->
+            <div class="card">
+                <h2>Avancement des Tâches</h2>
+                <p>Complétées: 120/200</p>
+                <div class="chart">
+                    <img id="pts" src="" alt="">
+                </div>
+            </div>
+            <!-- Gestion des Ressources -->
+            <div class="card">
+                <h2>Ressources Disponibles</h2>
+                <p>Personnels: 25</p>
+                <p>Équipements: 15</p>
+                <div class="chart">
+                    <img id="pts" src="" alt="">
+                </div>
+            </div>
+            <!-- Rapports Financiers -->
+            <div class="card">
+                <h2>Suivi Budgétaire</h2>
+                <p>Budget Total: 1,200,000 €</p>
+                <p>Dépenses: 800,000 €</p>
+                <div class="chart">
+                    <img id="pts" src="" alt="">
+                </div>
+            </div>
+            <!-- historique des projet -->
+            <div class="card">
+                <h2>historique Projets </h2>
+                <p>Total: 5</p>
+                <div class="chart">
+                   <img id="pts" src="" alt="">
+                </div>
+            </div>
+            <!-- demande se projet -->
+            <div class="card">
+                <h2> demande recente Projets </h2>
+                <p>Total: 10</p>
+                <div class="chart">
+                    <img id="pts" src="" alt="">
+                </div>
+            </div>
+            <!-- Communication -->
+            <div class="card">
+                <h2>Messages Récents</h2>
+                <p>Nouveaux: 8</p>
+                <div class="chart">
+                    <img id="pts" src="" alt="">
+                </div>
+            </div>
+        </div>
+        </div>
+        
+    </section>
+
+
+
+
+    <script src="../js/tableaubord.js"></script>
+    <script src="../js/la.js"></script>
+
+</body>
+
+</html>

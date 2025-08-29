@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire d'Emprunt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 24px;
+            position: sticky;
+            top: 0;
+        }
+
+        .container {
+            margin: 20px auto;
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        form div {
+            margin-bottom: 15px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        form button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #0056b3;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 150px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        table tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Formulaire d'Emprunt
+    </header>
+
+    <div class="container">
+        <!-- Section Logo -->
+        <div class="logo">
+            <img src="https://via.placeholder.com/150" alt="Logo">
+        </div>
+
+        <!-- Formulaire d'emprunt -->
+        <form id="empruntForm">
+            <div>
+                <label for="nom">Nom de l'emprunteur</label>
+                <input type="text" id="nom" name="nom" required>
+            </div>
+            <div>
+                <label for="montant">Montant de l'emprunt</label>
+                <input type="number" id="montant" name="montant" required>
+            </div>
+            <div>
+                <label for="duree">Durée (en mois)</label>
+                <select id="duree" name="duree" required>
+                    <option value="" disabled selected>Choisissez la durée</option>
+                    <option value="6">6 mois</option>
+                    <option value="12">12 mois</option>
+                    <option value="24">24 mois</option>
+                    <option value="36">36 mois</option>
+                </select>
+            </div>
+            <div>
+                <label for="taux">Taux d'intérêt (%)</label>
+                <select id="taux" name="taux" required>
+                    <option value="" disabled selected>Choisissez le taux</option>
+                    <option value="5">5%</option>
+                    <option value="10">10%</option>
+                    <option value="15">15%</option>
+                </select>
+            </div>
+            <button type="submit">Ajouter l'emprunt</button>
+        </form>
+
+        <!-- Tableau des emprunts -->
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Montant</th>
+                    <th>Durée (mois)</th>
+                    <th>Taux (%)</th>
+                </tr>
+            </thead>
+            <tbody id="empruntsTableBody">
+                <!-- Les emprunts ajoutés s'afficheront ici -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Écouteur d'événement pour le formulaire
+        document.getElementById('empruntForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le rechargement de la page
+
+            // Récupérer les valeurs du formulaire
+            const nom = document.getElementById('nom').value;
+            const montant = document.getElementById('montant').value;
+            const duree = document.getElementById('duree').value;
+            const taux = document.getElementById('taux').value;
+
+            // Ajouter une nouvelle ligne dans le tableau
+            const tableBody = document.getElementById('empruntsTableBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${nom}</td>
+                <td>${montant} €</td>
+                <td>${duree}</td>
+                <td>${taux}</td>
+            `;
+            tableBody.appendChild(row);
+
+            // Réinitialiser le formulaire
+            document.getElementById('empruntForm').reset();
+        });
+    </script>
+</body>
+</html>

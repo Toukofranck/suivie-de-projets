@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Sidebar</title>
+   <link rel="stylesheet" href="../css/dashbordA.css">
+</head>
+<body>
+
+  
+  <div class="menu-btn">
+    <i class="fas fa-bars"></i>
+</div>
+
+
+<div class="side-bar">
+
+    <header>
+
+
+
+        <div class="close-btn">
+
+            <i class="fas fa-times"></i>
+        </div>
+        <img src="../image/logo bridge contruction.jpg" alt="">
+        <!-- <img src="https://lh3.googleusercontent.com/a-/AOh14Gj99VObFyE8W_h8RrcwZO_aYiIHu5AAa_XpnOym=s600-k-no-rp-mo" alt=""> -->
+        <h1> MENU</h1>
+    </header>
+    <div class="menu">
+        <div class="item"><a href="#"><i class="fas fa-desktop"></i>Dashboard</a></div>
+        <div class="item">
+            <a class="sub-btn"><i class="fas fa-table"></i>Tables<i class="fas fa-angle-right dropdown"></i></a>
+            <div class="sub-menu">
+                <a href="#" class="sub-item">Sub Item 01</a>
+                <a href="#" class="sub-item">Sub Item 02</a>
+                <a href="#" class="sub-item">Sub Item 03</a>
+            </div>
+        </div>
+        <div class="item"><a href="#"><i class="fas fa-th"></i>Forms</a></div>
+        <div class="item">
+            <a class="sub-btn"><i class="fas fa-cogs"></i>Settings<i class="fas fa-angle-right dropdown"></i></a>
+            <div class="sub-menu">
+                <a href="#" class="sub-item">Sub Item 01</a>
+                <a href="#" class="sub-item">Sub Item 02</a>
+            </div>
+        </div>
+        <div class="item"><a href="#"><i class="fas fa-info-circle"></i>About</a></div>
+    </div>
+</div>
+<section class="main">
+    <h1>Sidebar Menu With<br>Sub-Menus</h1>
+</section>
+    <!-- <div class="sidebar">
+        <div>
+            <img src="../image/logo bridge contruction.jpg" alt="" width="100%">
+        </div>
+        <div class="toggle-btn">&#9776;</div>
+        <h2> MENU</h2>
+        <hr>
+        <ul>
+            <li>
+                <span class="icon">🏠</span>
+                <span class="text"><a href="../page/portfolio.html">Acceuil</a></span>
+            </li>
+            
+            <li class="active">
+                <span class="icon">📝</span>
+                <span class="text">Gere projet</span>
+                <ul class="submenu">
+                    <li>
+                        <a href="../page/texte.html">New projet</a>
+                    </li>
+                    <li>
+                        <a href="#">liste projet</a>
+                    </li>
+                    <li>
+                        <a href="#">historique projet</a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <span class="icon">📚</span>
+                <span class="text">historique</span>
+            </li>
+            <li class="active">
+                <span class="icon">📝</span>
+                <span class="text">Gere personnel</span>
+                <ul class="submenu">
+                    <li>
+                        <a href="#">New technicien</a>
+                    </li>
+                    <li>
+                        <a href="#">liste technicien</a>
+                    </li>
+                    <li>
+                        <a href="#">historique affectation</a>
+                    </li>
+                </ul>
+            </li>
+            <li>
+                <span class="icon">📊</span>
+                <span class="text">Activity</span>
+            </li>
+            <li>
+                <span class="icon">❤️</span>
+                <span class="text">Favourite</span>
+            </li>
+            <li>
+                <span class="icon">🛒</span>
+                <span class="text">Cart</span>
+            </li>
+            <li>
+                <span class="icon">⚙️</span>
+                <span class="text">Settings</span>
+            </li>
+        </ul>
+    </div> -->
+    <div class="content">
+        <div class="touko">
+            <h1>Dashboard</h1>
+             <input type="search" placeholder=" recherche...">
+
+             <span class="pt"> <img id="jph" src="../image/photo_2024-08-08_01-00-13.jpg" alt="profil" ></span>
+
+        </div>
+        <div id="container">
+            <div class="popup">
+              <div class="header">
+                <h2>Gestion de Projets</h2>
+                <button class="close-button">X</button>
+              </div>
+              <div class="search-bar">
+                <input type="search" placeholder="Rechercher...">
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Identifiant</th>
+                    <th>Client</th>
+                    <th>Nom</th>
+                    <th>Chef projet</th>
+                    <th>Date début</th>
+                    <th>Date estimation de fin</th>
+                    <th>Statut</th>
+                    <th>Coût</th>
+                    <th>Options</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1</td>
+                    <td>Angel</td>
+                    <td>APPLICATION DE GESTION DE LA FACTURATION</td>
+                    <td>jean</td>
+                    <td>2024-03-13</td>
+                    <td>2024-03-22</td>
+                    <td>encours</td>
+                    <td>17800000.05</td>
+                    <td><div class="options-icon"></div></td>
+                  </tr>
+                  <tr>
+                    <td>2</td>
+                    <td>M. NANA</td>
+                    <td>SITE WEB DE VENTE DE VOITURE AUTOMOBILE</td>
+                    <td>JAQUE</td>
+                    <td>2024-03-01</td>
+                    <td>2024-03-15</td>
+                    <td>termine</td>
+                    <td>45789.45</td>
+                    <td><div class="options-icon"></div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <button class="button">Nouveau projet</button>
+            </div>
+          </div>
+        </div>
+       
+       
+
+   <script src="../js/tableaubord.js"></script>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion de Projets</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+   
+  </style>
+</head>
+<body>
+  
+
+  <script>
+   
+  </script>
+</body>
+</html> -->

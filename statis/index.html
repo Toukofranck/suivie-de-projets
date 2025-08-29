@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- <link rel="stylesheet" href="styles.css"> -->
+</head>
+<style>
+  
+  
+.calculator {
+  position: relative;
+  width: 340px;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.1), -15px -15px 20px #fffb;
+}
+
+.calculator .buttons {
+  position: relative;
+  display: grid;
+}
+
+.calculator .buttons #value {
+  position: relative;
+  grid-column: span 4;
+  user-select: none;
+  overflow: none;
+  width: 100%;
+  text-align: end;
+  color: #5166d6;
+  height: 100px;
+  line-height: 100px;
+  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1), inset -5px -5px 20px #fff;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 0 20px;
+  font-size: 2em;
+  font-weight: 500;
+}
+
+.calculator .buttons span {
+  position: relative;
+  padding: 10px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 20px #fff;
+  margin: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+  min-width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2em;
+  color: #666;
+  border: 2px solid #edf1f4;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px #fff;
+}
+
+.calculator .buttons span:active {
+  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1), inset -5px -5px 10px #fff;
+  color: #f44336;
+}
+
+.calculator .buttons span#clear {
+  grid-column: span 2;
+  background-color: #f44336;
+  color: #fff;
+  border: 2px solid #edf1f4;
+}
+
+.calculator .buttons span#plus {
+  grid-row: span 2;
+  background-color: #31a935;
+  color: #fff;
+  border: 2px solid #edf1f4;
+}
+
+.calculator .buttons span#equal {
+  grid-row: span 2;
+  background-color: #2196f3;
+  color: #fff;
+  border: 2px solid #edf1f4;
+}
+
+.calculator .buttons span#clear:active,
+.calculator .buttons span#plus:active,
+.calculator .buttons span#equal:active {
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px #fff,
+    inset 5px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.toggleBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  border: 2px solid #edf1f4;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1), -5px -5px 10px #fff;
+}
+
+.dark {
+  background: #282c2f;
+}
+
+.dark .calculator {
+  background: #33393e;
+  box-shadow: 15px 15px 20px rgba(0, 0, 0, 0.25),
+    -15px -15px 20px rgba(255, 255, 255, 0.1);
+}
+
+.dark .calculator .buttons #value {
+  background: #33393e;
+  color: #eee;
+  box-shadow: inset 15px 15px 20px rgba(0, 0, 0, 0.5),
+    inset -15px -15px 20px rgba(255, 255, 255, 0.1);
+}
+
+.dark .calculator .buttons span {
+  color: #eee;
+  border: 2px solid #333;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.25),
+    -5px -5px 10px rgba(255, 255, 255, 0.1);
+}
+
+.dark .calculator .buttons span:active {
+  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.25),
+    inset -5px -5px 10px rgba(255, 255, 255, 0.1);
+}
+
+.dark .calculator .buttons span#clear,
+.dark .calculator .buttons span#plus,
+.dark .calculator .buttons span#equal {
+  border: solid 2px #333;
+}
+
+.dark .calculator .buttons span#clear:active,
+.dark .calculator .buttons span#plus:active,
+.dark .calculator .buttons span#equal:active {
+  box-shadow: inset 5px 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.dark .toggleBtn {
+  background: #edf1f4;
+  border: 2px solid #333;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.25),
+    -5px -5px 10px rgba(255, 255, 255, 0.25);
+}
+.est{
+  
+  justify-content: first baseline;
+  
+}
+
+</style>
+
+<body>
+
+<div class="toggleBtn"></div>
+
+<div class="toi">
+
+  <div class="lui">
+  <div class="chart" width="300" height="300">
+    <canvas id="myChart"></canvas>
+  </div>
+</div>
+  <div class="est">
+  <div class="chart" width="300" height="300">
+    <canvas id="doughnut"></canvas>
+  </div>
+</div>
+</div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['tache ', 'etat', 'temp', 'Green', 'Purple', 'Orange'],
+
+
+        datasets: [{
+          label: 'evolution des projets',
+          data: [50, 29, 56, 25, 80, 28],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+
+
+  <script>
+    const ctx2 = document.getElementById('doughnut');
+
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['tache terminer', 'tache en cours', 'temp de repos', 'temp dactiviter', 'tache restante', 'temps restant'],
+        datasets: [{
+          label: '# of Votes',
+          data: [15, 39, 36, 15, 12, 8],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+  <script>
+    let buttons = document.querySelector(".buttons");
+let btn = document.querySelectorAll("span");
+let value = document.getElementById("value");
+let toggleBtn = document.querySelector(".toggleBtn");
+let body = document.querySelector("body");
+
+for (let i = 0; i < btn.length; i++) {
+  btn[i].addEventListener("click", function () {
+    if (this.innerHTML == "=") {
+      value.innerHTML = eval(value.innerHTML);
+    } else {
+      if (this.innerHTML == "Clear") {
+        value.innerHTML = "";
+      } else {
+        value.innerHTML += this.innerHTML;
+      }
+    }
+  });
+}
+
+toggleBtn.onclick = function () {
+  body.classList.toggle("dark");
+};
+  </script>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+
+</html>

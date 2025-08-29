@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+    }
+    .sidebar{
+        width: 250px;
+        background-color: #333;
+        color: #fff;
+        padding: 20px;
+    }
+    
+    .sidebar ul {
+        padding: 0;
+        list-style-type: none;
+        
+    }
+
+    
+    .sidebar ul li {
+        padding: 10px;
+        text-align: center;
+        
+    }
+    .sidebar ul li  a {
+        color: #fff;
+        text-decoration: none;
+        display: block;
+    }
+    .sidebar ul li  a:hover {
+       background-color: #575757;
+    }
+    .content{
+        flex-grow: 1;
+        padding:20px;
+
+    }
+    .content h1{
+        color: #333;
+    }
+
+</style>
+
+<body>
+    <div class="sidebar">
+        <ul>
+            <li><a href="#">historique</a></li>
+            <li><a href="#">projets</a></li>
+            <li><a href="#">profil</a></li>
+            <li><a href="#">demande</a></li>
+            <li><a href="#">gestion</a></li>
+            <li><a href="#">deconnexion</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <h1>bienvenue chez bridge construction</h1>
+        <section id="historique" >.....</section>
+        <section id="projets" >.....</section>
+        <section id="profils" >.....</section>
+        <section id="demande" >.....</section>
+        <section id="gestion" >.....</section>
+        <section id="deconnexion" >.....</section>
+    </div>
+
+    <script>
+    
+       document.querySelector('.sidebar ul').addEventListener ('click',function(e) {
+        if(e.target.tagName= 'A'){
+            const section = document.querySelectorAll('.content section');
+            section.forEach(section=>{
+                section.style.display='none';
+            });
+            const targetsection = document.querySelector(e.target.getAttribute('href'));
+            if( targetsection){
+                targetsection.style.display='block';
+            }
+        }
+       });
+      const sections= document.addEventListener('DOMcontentloaded',function(){
+         sections.forEach( section => {
+            section.style.display='none';
+        });
+if (sections.length>0){
+    sections[0].style.display='block';
+}
+       });
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>suivie de projet</title>
+    <link rel="stylesheet" href="../css/statistiquesAg.css"> 
+</head>
+<body>
+    <button class="mode-switch" title="Switch Theme">
+        <svg class="moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="24" height="24" viewBox="0 0 24 24">
+          <defs></defs>
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+        </svg>
+      </button>
+   
+    <main>
+        <section class="diagram-section">
+            <h1>Suivie des projets </h1>
+            <div class="diagram-reserv-contain">
+            <div class="diagram-reserv">
+                <canvas id="reservationsChart"></canvas>
+            </div>
+            <div class="revenu-div">
+                <h2>bilan de gestiion</h2>
+                <hr>
+                <H3>billan total</H3>
+                <span>289367</span>
+                <h3>billan  Annuel</h3>
+                <span>234554</span>
+                <h3>Comparer a l'annee passe</h3>
+                <span id="revenu-compare">+3243</span>
+                
+            </div>
+        </section>
+        <section class="other-diagram">
+            <div class="other-diagram-contain">
+                <div class="elemen-diagram">
+                    <h2>Taux d'occupation</h2>
+                    <canvas id="occupancyRateChart"></canvas>
+                </div>
+                <div class="elemen-diagram">
+                    <h2>Gestion des revenue </h2>
+                    <canvas id="monthlyRevenueChart"></canvas>
+                </div>
+                <div class="elemen-diagram">
+                    <h2>Repartition géographique</h2>
+                    <canvas id="geoDistributionChart"></canvas>
+                </div>
+            </div>
+            <div class="label-analyse">
+                <div class="annul">
+                    <h2>Taux d'annulation</h2>
+                    <span>5%</span>
+                </div>
+                <div class="heure-reserv">
+                    <h2>Heures de reservations</h2>
+                    <canvas id="reservationHourChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    top: 0;
+}
+body{
+    background-color: #f4f4f4;
+}
+.mode-switch {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  color: var(--app-content-main-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 8px;
+  cursor: pointer;
+  
+  .moon {
+    fill: var(--app-content-main-color);
+  }
+}
+
+.mode-switch.active .moon {
+  fill: none;
+}
+
+
+
+
+
+
+header{
+    background-color: rgb(7, 153, 225);
+    height: 100vh;
+    width: 18%;
+    position: fixed;
+
+}
+header nav{
+    display: flex;
+    flex-direction: column;
+}
+
+header nav .nav-link,.planning-div{
+    margin-top: 10%;
+    padding: 7%;
+    text-align: center;
+    text-decoration: none;
+    color: white;
+    /* background-color: orange; */
+}
+
+
+
+
+header nav .planning-div{
+    display: flex;
+    padding: 0;
+}
+header nav .planning-div .underline{
+    height: 0;
+    margin-top: 7%;
+}
+
+header nav .underline{
+    display: inline-block;
+    width: 100%;
+    border: 2px solid white;
+}
+header nav .nav-link:hover{
+    background-color: rgba(162, 217, 245, 0.9);
+}
+
+/* fin menu de navigation */
+/* debut diagramme*/
+main{
+    height: 100vh; 
+    margin-left: 20%;
+}
+main .diagram-section h1{
+    text-align: center;
+    color: rgb(7, 153, 225);
+    font-size: 3em;
+    margin-top: 2%;
+}
+.diagram-reserv-contain{
+    display: flex;
+}
+
+.diagram-section .diagram-reserv{
+    padding: 2%;
+    background-color: white;
+    width: 60%;
+}
+.diagram-section .diagram-reserv:hover{
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 10px black;
+}
+.diagram-section .revenu-div{
+    width: 30%;
+    background-color: white;
+    margin-left: 2%;
+    padding-top: 3%;
+    text-align: center;
+}
+.diagram-section .revenu-div:hover{
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 10px black; 
+}
+.diagram-section .revenu-div span{
+    display: inline-block;
+    font-size: 1.5em;
+    margin-top: 5%;
+}
+.diagram-section .revenu-div h3{
+    color: rgb(7, 153, 225);
+    margin-top: 5%;
+
+}
+.diagram-section .revenu-div h2{
+    font-size: 2em;
+    color: rgb(7, 153, 225);
+}
+/* fin revenu total */
+/* debut 2eme section de diagramme */
+.other-diagram{
+    margin-top: 3%;
+}
+
+.other-diagram .other-diagram-contain{
+    display: flex;
+    flex-direction: row;
+    padding: 1%;
+}
+
+.other-diagram .other-diagram-contain .elemen-diagram{
+    background-color: white;
+    width: 30%;
+    margin-left: 2%;
+}
+.other-diagram .other-diagram-contain .elemen-diagram:hover{
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 10px black; 
+}
+.other-diagram-contain .elemen-diagram h2{
+    text-align: center;
+    color: rgb(7, 153, 225);
+    margin-top: 10%;
+}
+
+/* fin second section de diagrammes */
+
+/* debut 3eme section de diagrame */
+.label-analyse{
+    display: flex;
+}
+.label-analyse .annul{
+    background-color: white;
+    width: 30%;
+    padding: 5%;
+}
+.label-analyse .annul:hover{
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 10px black; 
+}
+.label-analyse  h2{
+    text-align: center;
+    color: rgb(7, 153, 225);
+}
+
+.label-analyse .annul span{
+    display: inline-block;
+    margin-top: 30%;
+    margin-left: 40%;
+    font-size: 1.5em;
+}
+
+.label-analyse .heure-reserv{
+    width: 60%;
+    margin-left: 4%;
+    background-color: white;
+    padding: 2%;
+}
+.label-analyse .heure-reserv:hover{
+    transform: translateY(-10px);
+    box-shadow: 0px 0px 10px black; 
+}
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script src="../JS/statistiquesAg.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Données des réservations par mois
+        const reservationsData = {
+            labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'],
+            datasets: [{
+                label: 'Nombre de réservations',
+                data: [120, 150, 180, 200, 160, 170, 190, 210, 230, 220, 200, 190],
+                backgroundColor: 'rgba(1, 123, 255, 0.2)',
+                borderColor: 'rgba(0, 123, 255, 1)',
+                borderWidth: 1
+            }]
+        };
+    
+        const reservationsChart = new Chart(document.getElementById('reservationsChart'), {
+            type: 'bar',
+            data: reservationsData,
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    });
+        
+    
+    document.addEventListener('DOMContentLoaded', function() {
+            // Données du taux d'occupation des trajets
+            const occupancyRateData = {
+                labels: ['Projet 1', 'Projet  2', 'Projet  3', 'Projet  4', 'Projet  5'],
+                datasets: [{
+                    label: 'Niveau d\'execussion (%)',
+                    data: [85, 75, 90, 80, 70],
+                    backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            };
+    
+            const occupancyRateChart = new Chart(document.getElementById('occupancyRateChart'), {
+                type: 'bar',
+                data: occupancyRateData,
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            })});
+    
+    
+    // Données des revenus générés par mois
+    const monthlyRevenueData = {
+                labels: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'],
+                datasets: [{
+                    label: 'Repartion du budget (€)',
+                    data: [12000, 15000, 18000, 20000, 16000, 17000, 19000, 21000, 23000, 22000, 20000, 19000],
+                    borderColor: 'purple',
+                    fill: false
+                }]
+            };
+    
+            const monthlyRevenueChart = new Chart(document.getElementById('monthlyRevenueChart'), {
+                type: 'line',
+                data: monthlyRevenueData,
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+    
+            // repatition geographique des destinations
+            document.addEventListener('DOMContentLoaded', function() {
+            // Données de répartition géographique des destinations
+            const geoDistributionData = {
+                labels: ['Ville A', 'Ville B', 'Ville C', 'Ville D', 'Ville E'],
+                datasets: [{
+                    label: 'Répartition des projets',
+                    data: [300, 250, 200, 150, 100],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 206, 86, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)',
+                        'rgba(153, 102, 255, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            };
+    
+            const geoDistributionChart = new Chart(document.getElementById('geoDistributionChart'), {
+                type: 'pie',
+                data: geoDistributionData,
+                options: {
+                    responsive: true,
+                }
+            });
+        });
+        
+    
+        document.addEventListener('DOMContentLoaded', function() {
+            // Données des heures moyennes de réservation
+            const reservationHourData = {
+                labels: [ '08h','09h', '10h','11h', '12h','13h', '14h','15h', '16h','17h', '18h'],
+                datasets: [{
+                    label: 'Nombre moyen de tache a effectuer ',
+                    data: [5, 7, 3, 6, 4, 8, 9, 12, 10, 11, 13, 14, 15, 13, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2],
+                    backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            };
+    
+            const reservationHourChart = new Chart(document.getElementById('reservationHourChart'), {
+                type: 'line',
+                data: reservationHourData,
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    
+        
+        var modeSwitch = document.querySelector('.mode-switch');
+  modeSwitch.addEventListener('click', function () {                    
+  document.documentElement.classList.toggle('light');
+   modeSwitch.classList.toggle('active');
+});
+
+</script>
+</html>

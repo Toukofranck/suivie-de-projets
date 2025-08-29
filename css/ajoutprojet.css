@@ -1,0 +1,266 @@
+.ajout {
+  border: none 1px solid rgb(235, 228, 228);
+  width: 600px;
+  height: 800px;
+  margin-left: 23%;
+  color: #f0f0f0;
+  margin-top: 0px;
+  padding: 0%;
+  border-radius: 9px;
+  display: flex;
+  overflow-x: auto;
+  /*box-shadow: 5px 10px 10px #000;*/
+  background-color:  #666363;
+  cursor: pointer;
+
+
+}
+
+.ajout::-webkit-scrollbar {
+  width: 0px;
+}
+
+body {
+  justify-items: center;
+  color: #f0f0f0;
+  cursor: pointer;
+  margin: 0px;
+  padding: 0px;
+  margin-top: 0%;
+  background: none;
+  background-image: url(../image/portfolio_bg.jpg);
+  
+
+}
+.yes{
+  background-color: #2b2929;
+  width: 50%;
+  height: 50%;
+  border-radius: 20px;
+}
+h1{
+  margin-left: 04pc;
+  color: rgb(174, 173, 184);
+  animation: anim-text 5s infinite;
+}
+@keyframes anim-text{
+  0%{
+    transform:scale(1) ;
+    opacity: 1;
+
+  }
+  50%{
+    transform:scale(1.2) ;
+    opacity: 0.5;
+  }
+  100%{
+    transform:scale(1) ;
+    opacity: 1;
+
+  }
+}
+
+form h1 {
+  justify-items: center;
+  display: block;
+ 
+  letter-spacing: 2px;
+  font-family: 'advent pro', cursive;
+  margin-top: 0%;
+
+
+}
+
+form {
+  justify-items: center;
+  margin: 12Px;
+  margin: 7%;
+  background-color: rgb(45, 43, 43);
+  border-radius: 40px;
+ 
+
+}
+
+#dt {
+  color: aliceblue;
+  justify-content: center;
+  background: none;
+  display: block;
+
+}
+
+input[type="text"],
+input[type="file"],
+
+input {
+
+  margin: 10Px;
+  width: 500px;
+  height: 30px;
+  border-color: aliceblue;
+  border-radius: 20Px;
+  font-family: 'advent pro', cursive;
+  background: none;
+  outline: none;
+  border-color: none;
+  color: #fff;
+
+}
+
+input:hover {
+  transform: scale(1, 1.20);
+  transition-duration: 0ms;
+  transform-origin: 19%;
+}
+
+#btn {
+  margin: 0;
+  width: 288px;
+  height: 50px;
+  padding: 12px 16px;
+  transition: 200ms ease-in-out;
+  outline: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  color: white;
+  border: 1px solid rgb(248, 248, 248);
+  background: none;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-family: 'advent pro', cursive;
+  font-size: 19px;
+  transition: 500ms ease-in-out;
+  margin-top: 2%;
+  margin-left: 18%;
+}
+
+#btn:hover {
+
+  color: white;
+  background: linear-gradient(to right, rgba(13, 190, 255, 0.817), rgba(116, 174, 151, 0.338));
+  transition: 200ms ease-in-out;
+  cursor: pointer;
+  border-color: #f0f0f0;
+  transform: scale(1, 1.09);
+  transition-duration: 0ms;
+  transform-origin: 19%;
+
+}
+
+#slt {
+
+
+  margin: 7Px;
+  width: 400px;
+  height: 30px;
+  border-color: 2px solid grey;
+  border-radius: 5Px;
+  font-family: 'advent pro', cursive;
+  border-style: dotted;
+}
+
+#msg {
+  width: 400px;
+  height: 100px;
+  position: static;
+  display: flex;
+  box-sizing: border-box;
+  resize: vertical;
+  float: left;
+  clear: both;
+  margin: 1pc;
+
+}
+
+#fil {
+  margin: 7Px;
+  width: 189px;
+  height: 30px;
+  border-color: aliceblue;
+  border-radius: 5Px;
+  font-family: 'advent pro', cursive;
+}
+
+#img {
+  width: 70%;
+  height: 37%;
+  justify-content: center;
+  margin-left: 5pc;
+
+}
+
+@media screen and (max-width:800px) {
+
+  .col-25,
+  .col-75,
+  input[tupe=submit] {
+    width: 100%;
+    margin-top: 0;
+
+  }
+
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  /* Styles pour les écrans plus petits */
+}
+
+@media (max-width: 768px) {
+  .ajout {
+    flex: 1 1 calc(50% - 40px);
+  }
+}
+
+@media (max-width: 480px) {
+  .ajout {
+    flex: 1 1 100%;
+  }
+}
+
+
+.logo {
+  font-family: 'advent pro', cursive;
+  margin: 0%;
+  padding: 0%;
+  font-size: 50px;
+  color: rgb(225, 48, 48);
+  margin-top: 0%;
+  padding-top: 0%;
+  padding: 0%;
+  margin: 0px;
+  text-shadow: 5px 10px 10px #000;
+  width: 100px;
+  height: 50px;
+  display: block;
+  padding-right: 0%;
+
+}
+
+.logo:hover {
+
+  color: rgb(38, 216, 232);
+  /* background: linear-gradient(to right,rgba(13, 190, 255, 0.817),rgba(116, 174, 151, 0.338));*/
+  transition: 2000ms ease-in-out;
+  cursor: pointer;
+
+
+
+}
+
+.error {
+  border: 1px solid red;
+}
+
+.error-message {
+  color: red;
+  font-size: 12px;
+}
+
+label {
+  margin: 1pc;
+  font-family: 'advent pro', cursive;
+  font-size: 15px;
+
+}

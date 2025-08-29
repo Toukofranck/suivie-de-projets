@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&Advent+Pro|family=Dancing+Script&display=swap');
+      body {
+        padding: 0;
+        top: 0;
+        left: 0;
+        justify-content: center;
+        font-family: lato, sans-serif;
+        display: flex;
+       /* background: linear-gradient(200deg,
+        rgb(225, 223, 243),
+        rgb(215, 206, 206)70.71%
+        ),linear-gradient(127deg,
+        rgba(167, 166, 163, 0.918),rgb(234, 237, 234)60.71%);*/
+        
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        background-color: rgb(175, 190, 190);
+        background-image: url(../image/portfolio_bg.jpg);
+
+      }
+      
+    
+      form {
+        
+        flex-direction: column;
+        gap: 24px;
+        padding: 32px;
+        justify-content: flex-start;
+        align-items: center;
+        height: fit-content;
+        width: 512px;
+      }
+      input {
+        margin: 10px 0;
+        width: 450px;
+        height: 30px;
+        padding: 15px 19px;
+        transition: 200ms ease-in-out;
+        outline: none;
+      }
+      .btn {
+        margin: 0;
+        width: 288px;
+        height: 50px;
+        padding: 12px 16px;
+        margin-top: 5%;
+        
+        transition: 200ms ease-in-out;
+        outline: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+         border: none;
+        color: rgb(54, 14, 255);
+        background: none;
+        text-transform: uppercase;
+        font-weight: bold;
+        font-family: 'advent pro',cursive;
+        font-size: 19px;
+        transition: 500ms ease-in-out;
+         background-color:none ;   
+      }
+      .btn:hover {
+
+        color:transparent rgb(213, 27, 27);
+        background: linear-gradient(to right,rgba(18, 47, 163, 0.995),rgba(169, 6, 33, 0.027));
+        transition: 2000ms ease-in-out;
+        border: none;
+
+      }
+      .co {
+        width: 563px;
+        height: 570px;
+        border: 1px solid rgb(205, 192, 218) none;
+        border-radius: 20px;
+       /* box-shadow: 0px 0px 19px 5px black;*/
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        margin:  0px 0;
+        background-color: rgb(33, 33, 29);
+        
+      }
+      h1 {
+        font-size: 2.5em;
+        color:rgb(255, 255, 255);
+        text-align: center;
+        text-transform: uppercase;
+        font-weight: bold;
+        font-family: 'advent pro',cursive;
+      }
+       a{
+        /* border: 1px solid red; */
+         /* height: 30px; */
+        width: 80px; 
+        text-align: center;
+        /* background: chartreuse;  */
+        margin-bottom: 3px;
+        align-items: center;
+        text-transform: uppercase;
+        font-size: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        text-shadow:  rgb(0, 0, 0);
+        color:rgb(254, 255, 255);
+      } 
+      .footer{
+        display: grid;
+        grid-template-columns: 30% 100%;
+        margin-left: 65%;
+        text-align: center;
+        align-items: center;
+      }
+      .footer :hover{
+        color: rgb(47, 255, 61);
+      }
+      
+      input{
+        border-radius: 15px;
+        background-color: none;
+        border: none;
+        border-bottom: 1ch;
+        
+        
+      }
+      input:focus{
+        background-color:  lightblue;
+        outline: 1px solid red;
+      }
+      input[text],
+      input[password],
+      /*
+      ::placeholder{
+        font-family: 'dancing script',sans-serif;
+        font-weight: bold;
+        font-size: 13px;
+        color:rgb(67, 66, 66);
+      }*/
+      label{
+        font-family:'advent pro',cursive ;
+        font-weight: bold;
+        font-size: 18px;
+        color: white;
+      }
+      #pin {
+       color:rgb(86, 118, 86);
+        font-size: 27px;
+        font-family: algerian;
+        letter-spacing: 2pX;
+      }
+
+      
+/* 
+      .loader{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 70;  
+      }
+      .lettre{
+        color: #484848;
+        font-size: 80px;
+        letter-spacing: 15px;
+        margin-bottom: 150px;
+        animation: flash 1.2s linear infinite;
+        z-index: 70;
+      }
+      @keyframes flash{
+        flash{
+        z-index: -80;
+        }
+        0%{
+          color: #fff900;
+          text-shadow: 0 0 7px  #fff900 ;
+        }
+        90%{
+          color: #484848;
+          text-shadow: none;
+        }
+        100%{
+          color: #fff900;
+          text-shadow: 0 0 7px #fff900;
+         
+        }
+      }
+      .lettre:nth-child(1){
+        animation-delay: 0.1s;
+      }
+      .lettre:nth-child(2){
+        animation-delay: 0.2s;
+      }
+      .lettre:nth-child(3){
+        animation-delay: 0.3s;
+      }
+      .lettre:nth-child(4){
+        animation-delay: 0.4s;
+      }
+      .lettre:nth-child(5){
+        animation-delay: 0.5s;
+      }
+      .lettre:nth-child(6){
+        animation-delay: 0.6s;
+      }
+      .lettre:nth-child(7){
+        animation-delay: 0.7s;
+      }
+      .lettre:nth-child(8){
+        animation-delay: 0.8s;
+      }
+      .lettre:nth-child(9){
+        animation-delay: 0.9s;
+      }
+      .lettre:nth-child(10){
+        animation-delay: 1s;
+      }
+      .lettre:nth-child(11){
+        animation-delay: 11s;
+      }
+      .lettre:nth-child(12){
+        animation-delay: 12s;
+      }
+      .lettre:nth-child(13){
+        animation-delay: 13s;
+      }
+
+      .fondu-out{
+        opacity: 0;
+        transition: opacity 20s ease-out;
+        
+      }
+
+
+
+      @media (max-width: 800px) { */
+        /*  Styles pour les écrans plus petits */
+        .inst {
+        border: 2px solid white;
+        width: 350px;
+        height: 440px;
+        margin-left: 15%; 
+        margin-top: 1em;
+        border-radius: 9px;
+       display: flex;
+       /*box-shadow: 5px 10px 10px #000;*/
+       background-color: transparent #9dced3b5;
+       cursor: pointer;
+     }
+     
+     
+     @media screen and (max-width: 768px) {
+       .inst {
+           flex: 1 1 calc(50% - 40px);
+           border: 2px solid white;
+           width: 350px;
+           height: 440px;
+           margin-left: 10%; 
+           margin-top: 1em;
+           border-radius: 9px;
+          display: flex;
+          /*box-shadow: 5px 10px 10px #000;*/
+          background-color: transparent #9dced3b5;
+          cursor: pointer;
+       }
+       } 
+     
+     @media screen and (max-width: 480px) {
+       .inst {
+           flex: 1 1 100%;
+           border: 2px solid white;
+           width: 350px;
+           height: 440px;
+           margin-left: 10%; 
+           margin-top: 1em;
+           border-radius: 9px;
+          display: flex;
+          /*box-shadow: 5px 10px 10px #000;*/
+          background-color: transparent #9dced3b5;
+          cursor: pointer;
+       }
+       }
+     
+     @media screen and (max-width: 912px) {
+         .inst {
+             flex: 1 1 calc(50% - 40px);
+             border: 2px solid white;
+             width: 450px;
+             height: 500px;
+             margin-top: 1em;
+             border-radius: 9px;
+            display: flex;
+            /*box-shadow: 5px 10px 10px #000;*/
+            background-color: transparent #9dced3b5;
+            cursor: pointer;
+         }
+         } 
